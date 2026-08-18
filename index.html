@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مقارنة الهوية — عشش تهامة</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700&family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:        #EDEBE4;
+      --surface:   #FFFFFF;
+      --ink:       #1F1D1A;
+      --muted:     #6B685F;
+      --line:      #DAD5C8;
+      --accent:    #2A2622;
+      --clay:      #C0553D;
+      --burnt:     #B85C2E;
+      --ember:     #B03A2E;
+      --saffron:   #E8A63C;
+      --olive:     #7A8A5A;
+      --gold:      #B8912E;
+      --night:     #0F0D0B;
+      --sand:      #F0E6D2;
+      --ivory:     #FAFAF7;
+      --radius:    14px;
+      --shadow:    0 2px 12px rgba(43, 30, 23, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Tajawal', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* ---------- Header ---------- */
+    header.page {
+      padding: 32px 24px 24px;
+      max-width: 1400px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--line);
+    }
+    header.page h1 {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      margin: 0 0 8px;
+      letter-spacing: -0.01em;
+    }
+    header.page .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 720px;
+      margin: 0;
+    }
+    header.page .brand-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 6px 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    header.page .brand-note::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--olive);
+    }
+
+    /* ---------- Comparison grid ---------- */
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 1100px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .direction {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .direction .card-head {
+      padding: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .direction .name-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    .direction .ar-name {
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.01em;
+    }
+    .direction .en-name {
+      color: var(--muted);
+      font-size: 13px;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      direction: ltr;
+    }
+    .direction .tagline {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 8px 0 16px;
+      min-height: 44px;
+    }
+
+    /* Palette swatches */
+    .swatches {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    /* Type sample */
+    .type-sample {
+      padding: 12px 16px;
+      background: var(--bg);
+      border-radius: 8px;
+      margin-bottom: 16px;
+      text-align: center;
+      font-size: 22px;
+      overflow: hidden;
+    }
+
+    /* Actions */
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); background: var(--bg); }
+    .btn:active { transform: translateY(0); }
+    .btn.primary {
+      background: var(--accent);
+      color: var(--surface);
+      border-color: var(--accent);
+    }
+    .btn.primary:hover { background: var(--ink); }
+    .btn svg { width: 14px; height: 14px; stroke-width: 1.75; }
+
+    /* Iframe preview */
+    .preview {
+      position: relative;
+      width: 100%;
+      height: 720px;
+      background: #f5f5f0;
+      overflow: hidden;
+    }
+    .preview iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: white;
+    }
+    .preview::before {
+      content: 'يُحمَّل...';
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 13px;
+      z-index: 0;
+    }
+    .preview iframe { position: relative; z-index: 1; }
+
+    /* ---------- Comparison table ---------- */
+    section.compare-table {
+      max-width: 1400px;
+      margin: 40px auto 24px;
+      padding: 0 24px;
+    }
+    section.compare-table h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    section.compare-table h2::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--burnt);
+    }
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 14px 18px;
+      text-align: right;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+    tr:last-child th, tr:last-child td { border-bottom: 0; }
+    thead th {
+      background: var(--bg);
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--muted);
+      text-transform: none;
+    }
+    tbody th {
+      font-weight: 600;
+      color: var(--ink);
+      background: transparent;
+      width: 140px;
+      white-space: nowrap;
+    }
+    tbody td { color: var(--muted); line-height: 1.7; }
+    tbody td strong { color: var(--ink); font-weight: 600; }
+
+    /* ---------- Footer callout ---------- */
+    section.decision {
+      max-width: 1400px;
+      margin: 40px auto 24px;
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-right: 4px solid var(--burnt);
+      border-radius: var(--radius);
+    }
+    section.decision h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    section.decision p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    section.decision ol {
+      margin: 12px 0 0;
+      padding-inline-start: 20px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    footer.page {
+      max-width: 1400px;
+      margin: 40px auto 24px;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Icon-only helper */
+    .icon { width: 16px; height: 16px; stroke-width: 1.75; }
+  </style>
+</head>
+<body>
+
+  <header class="page">
+    <h1>مقارنة الهوية البصرية — عشش تهامة</h1>
+    <p class="subtitle">ثلاثة اتجاهات تصميم للاختيار بينها. تصفّح كل محاكاة داخل الإطار أدناه، أو افتحها في نافذة مستقلة لتجربة شاملة. القرار سيحدد الهوية النهائية للتطبيق قبل نقلها لـ Flutter.</p>
+    <span class="brand-note">نفس الشاشات · نفس البيانات · اختلاف الهوية فقط</span>
+  </header>
+
+  <main>
+    <div class="grid">
+
+      <!-- Direction 1: Rustic Authentic -->
+      <article class="direction">
+        <div class="card-head">
+          <div class="name-row">
+            <span class="ar-name">تهامة الأصيل</span>
+            <span class="en-name">Rustic Authentic</span>
+          </div>
+          <p class="tagline">بيت جدة على ساحل تهامة — دفء يدوي، ضيافة بلا استعجال.</p>
+          <div class="swatches" aria-label="لوحة الألوان">
+            <span class="swatch" style="background:#C0553D" title="طين"></span>
+            <span class="swatch" style="background:#E8A63C" title="زعفران"></span>
+            <span class="swatch" style="background:#F0E6D2" title="رمل"></span>
+            <span class="swatch" style="background:#5B3A29" title="تمر"></span>
+            <span class="swatch" style="background:#7A8A5A" title="نخيل"></span>
+          </div>
+          <div class="type-sample" style="font-family: 'Amiri', serif; color:#5B3A29; background:#F0E6D2">عشش تهامة</div>
+          <div class="actions">
+            <a class="btn primary" href="1-rustic.html" target="_blank" rel="noopener">
+              افتح في نافذة كاملة
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 3h6v6M10 14 21 3M21 14v7H3V3h7"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="preview">
+          <iframe src="1-rustic.html" title="محاكاة تهامة الأصيل" loading="lazy"></iframe>
+        </div>
+      </article>
+
+      <!-- Direction 2: Warm Modern -->
+      <article class="direction">
+        <div class="card-head">
+          <div class="name-row">
+            <span class="ar-name">تهامة الحديث</span>
+            <span class="en-name">Warm Modern</span>
+          </div>
+          <p class="tagline">مطعم عائلي راقي معاصر — نظافة، مساحة، هدوء واثق.</p>
+          <div class="swatches" aria-label="لوحة الألوان">
+            <span class="swatch" style="background:#FAFAF7" title="عاجي"></span>
+            <span class="swatch" style="background:#B85C2E" title="برتقالي محروق"></span>
+            <span class="swatch" style="background:#1F1F1D" title="فحمي"></span>
+            <span class="swatch" style="background:#B8912E" title="ذهبي"></span>
+            <span class="swatch" style="background:#7A8A5A" title="زيتون"></span>
+          </div>
+          <div class="type-sample" style="font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight:700; color:#1F1F1D; background:#FAFAF7">عشش تهامة</div>
+          <div class="actions">
+            <a class="btn primary" href="2-modern.html" target="_blank" rel="noopener">
+              افتح في نافذة كاملة
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 3h6v6M10 14 21 3M21 14v7H3V3h7"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="preview">
+          <iframe src="2-modern.html" title="محاكاة تهامة الحديث" loading="lazy"></iframe>
+        </div>
+      </article>
+
+      <!-- Direction 3: Bold Appetite -->
+      <article class="direction">
+        <div class="card-head">
+          <div class="name-row">
+            <span class="ar-name">تهامة الليلي</span>
+            <span class="en-name">Bold Appetite</span>
+          </div>
+          <p class="tagline">شواء الليل — دخان، وهج جمر، شهية فورية.</p>
+          <div class="swatches" aria-label="لوحة الألوان">
+            <span class="swatch" style="background:#0F0D0B" title="ليل"></span>
+            <span class="swatch" style="background:#B03A2E" title="جمر"></span>
+            <span class="swatch" style="background:#E85D24" title="حرارة"></span>
+            <span class="swatch" style="background:#F0B429" title="توهج"></span>
+            <span class="swatch" style="background:#FFE066" title="شرارة"></span>
+          </div>
+          <div class="type-sample" style="font-family: 'Cairo', sans-serif; font-weight:900; color:#F5EFE4; background:#0F0D0B">عشش تهامة</div>
+          <div class="actions">
+            <a class="btn primary" href="3-bold.html" target="_blank" rel="noopener">
+              افتح في نافذة كاملة
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 3h6v6M10 14 21 3M21 14v7H3V3h7"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="preview">
+          <iframe src="3-bold.html" title="محاكاة تهامة الليلي" loading="lazy"></iframe>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <section class="compare-table">
+    <h2>جدول المقارنة السريع</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>الأصيل</th>
+            <th>الحديث</th>
+            <th>الليلي</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">الشعور</th>
+            <td>بيت جدة، جِرار فخّار، نار حطب</td>
+            <td>مطعم راقي معاصر، هدوء، ثقة</td>
+            <td>شواء ليلي، جمر، شهية عالية</td>
+          </tr>
+          <tr>
+            <th scope="row">اللون الأساسي</th>
+            <td><strong>طين محروق</strong> على رمل دافئ</td>
+            <td><strong>عاجي</strong> مع برتقالي محروق نقطة واحدة</td>
+            <td><strong>فحمي عميق</strong> مع جمر ووهج ذهبي</td>
+          </tr>
+          <tr>
+            <th scope="row">الخط</th>
+            <td>Amiri (عناوين) + Tajawal (نصوص)</td>
+            <td>IBM Plex Sans Arabic (النظام كاملاً)</td>
+            <td>Cairo 900 (عناوين) + Rakkas (Hero)</td>
+          </tr>
+          <tr>
+            <th scope="row">الصور</th>
+            <td>رسوم SVG يدوية، سعف نخل، صور مطبخ خفيفة</td>
+            <td>صور أطباق واقعية، خلفيات فاتحة، مساحات فارغة</td>
+            <td>صور طعام Macro مع معالجة دافئة ووهج</td>
+          </tr>
+          <tr>
+            <th scope="row">الشخصية</th>
+            <td>ضيافة، أصالة، صنعة يد</td>
+            <td>ثقة، انضباط، فخامة صامتة</td>
+            <td>طاقة، إلحاح، جوع فوري</td>
+          </tr>
+          <tr>
+            <th scope="row">يناسب</th>
+            <td><strong>هوية مميّزة</strong> لا تشبه غيرها في اليمن</td>
+            <td>عائلات ورجال أعمال يفضّلون الوقار</td>
+            <td>شباب، طلبات ليلية، مشاوي وشاورما</td>
+          </tr>
+          <tr>
+            <th scope="row">مخاطر محتملة</th>
+            <td>قد يبدو <strong>تراثياً</strong> أكثر من اللازم لبعض الشباب</td>
+            <td>قد يبدو <strong>بارداً</strong> أو "أجنبياً" لبعض الجمهور</td>
+            <td>قد <strong>يُتعب العين</strong> نهاراً وقد يبدو صاخباً للعائلات</td>
+          </tr>
+          <tr>
+            <th scope="row">قوة التمييز</th>
+            <td><strong>عالية جداً</strong> — لا يشبه أي تطبيق سعودي/يمني</td>
+            <td>متوسطة — قريب من The Chefz وأمثاله</td>
+            <td>عالية — قوي بصرياً، مشابه لـ Uber Eats Dark</td>
+          </tr>
+          <tr>
+            <th scope="row">توصيتي</th>
+            <td>⭐ <strong>الخيار الأول</strong> — الاسم نفسه يقول ذلك</td>
+            <td>الخيار الثاني — للجمهور الأوسع</td>
+            <td>خيار جريء — إن كان الجمهور شبابياً</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="decision">
+    <h3>الخطوة التالية</h3>
+    <p>بعد اختيار الاتجاه:</p>
+    <ol>
+      <li>أكتب <strong>وثيقة الهوية النهائية</strong> (لوحة ألوان، خطوط، مبادئ) في <code>docs/superpowers/specs/</code></li>
+      <li>أُصمّم بقية شاشات المحاكاة (السلة، الدفع، الحساب، تتبع الطلب…) بنفس روح الاتجاه المختار</li>
+      <li>ننقل الهوية إلى <code>lib/resources/theme/</code> في Flutter</li>
+      <li>نُعيد تشكيل واجهات التطبيق فعلياً لتطابق التصميم</li>
+    </ol>
+  </section>
+
+  <footer class="page">
+    عشش تهامة · مقارنة هوية · <span id="date"></span>
+  </footer>
+
+  <script>
+    // Date stamp
+    const d = new Date();
+    const opts = { year: 'numeric', month: 'long', day: 'numeric' };
+    try {
+      document.getElementById('date').textContent = d.toLocaleDateString('ar-SA', opts);
+    } catch (e) {
+      document.getElementById('date').textContent = d.toISOString().slice(0,10);
+    }
+  </script>
+</body>
+</html>
