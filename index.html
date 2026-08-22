@@ -90,11 +90,11 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
       align-items: start;
     }
-    @media (max-width: 1100px) {
+    @media (max-width: 900px) {
       .grid { grid-template-columns: 1fr; }
     }
 
@@ -325,7 +325,7 @@
 
   <header class="page">
     <h1>مقارنة الهوية البصرية — عشش تهامة</h1>
-    <p class="subtitle">ثلاثة اتجاهات تصميم للاختيار بينها. تصفّح كل محاكاة داخل الإطار أدناه، أو افتحها في نافذة مستقلة لتجربة شاملة. القرار سيحدد الهوية النهائية للتطبيق قبل نقلها لـ Flutter.</p>
+    <p class="subtitle">أربعة اتجاهات تصميم للاختيار بينها. تصفّح كل محاكاة داخل الإطار أدناه، أو افتحها في نافذة مستقلة لتجربة شاملة. القرار سيحدد الهوية النهائية للتطبيق قبل نقلها لـ Flutter.</p>
     <span class="brand-note">نفس الشاشات · نفس البيانات · اختلاف الهوية فقط</span>
   </header>
 
@@ -416,6 +416,34 @@
         </div>
       </article>
 
+      <!-- Direction 4: Purple / Jeeb-style -->
+      <article class="direction">
+        <div class="card-head">
+          <div class="name-row">
+            <span class="ar-name">تهامة البنفسجي</span>
+            <span class="en-name">Purple / Jeeb-style</span>
+          </div>
+          <p class="tagline">وضوح تجاري وسرعة تحويل — أبيض ناصع وبنفسجي عميق، أزرار كبيرة وأسعار بارزة.</p>
+          <div class="swatches" aria-label="لوحة الألوان">
+            <span class="swatch" style="background:#FFFFFF; border:1px solid #E8D8E3" title="أبيض"></span>
+            <span class="swatch" style="background:#6B3E5E" title="بنفسجي بلوم"></span>
+            <span class="swatch" style="background:#4A2C40" title="بنفسجي عميق"></span>
+            <span class="swatch" style="background:#F5EEF3" title="لافندر خفيف"></span>
+            <span class="swatch" style="background:#C9812E" title="خصم برتقالي"></span>
+          </div>
+          <div class="type-sample" style="font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight:700; color:#4A2C40; background:#FFFFFF; border:1px solid #E8D8E3">عشش تهامة</div>
+          <div class="actions">
+            <a class="btn primary" href="4-purple.html" target="_blank" rel="noopener">
+              افتح في نافذة كاملة
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 3h6v6M10 14 21 3M21 14v7H3V3h7"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="preview">
+          <iframe src="4-purple.html" title="محاكاة تهامة البنفسجي" loading="lazy"></iframe>
+        </div>
+      </article>
+
     </div>
   </main>
 
@@ -429,6 +457,7 @@
             <th>الأصيل</th>
             <th>الحديث</th>
             <th>الليلي</th>
+            <th>البنفسجي</th>
           </tr>
         </thead>
         <tbody>
@@ -437,54 +466,63 @@
             <td>بيت جدة، جِرار فخّار، نار حطب</td>
             <td>مطعم راقي معاصر، هدوء، ثقة</td>
             <td>شواء ليلي، جمر، شهية عالية</td>
+            <td>تطبيق تجاري سريع، ألفة، وضوح</td>
           </tr>
           <tr>
             <th scope="row">اللون الأساسي</th>
             <td><strong>طين محروق</strong> على رمل دافئ</td>
             <td><strong>عاجي</strong> مع برتقالي محروق نقطة واحدة</td>
             <td><strong>فحمي عميق</strong> مع جمر ووهج ذهبي</td>
+            <td><strong>أبيض ناصع</strong> مع بنفسجي عميق (aubergine)</td>
           </tr>
           <tr>
             <th scope="row">الخط</th>
             <td>Amiri (عناوين) + Tajawal (نصوص)</td>
             <td>IBM Plex Sans Arabic (النظام كاملاً)</td>
             <td>Cairo 900 (عناوين) + Rakkas (Hero)</td>
+            <td>IBM Plex Sans Arabic (النظام كاملاً)</td>
           </tr>
           <tr>
             <th scope="row">الصور</th>
             <td>رسوم SVG يدوية، سعف نخل، صور مطبخ خفيفة</td>
             <td>صور أطباق واقعية، خلفيات فاتحة، مساحات فارغة</td>
             <td>صور طعام Macro مع معالجة دافئة ووهج</td>
+            <td>صور طعام <strong>كبيرة وبارزة</strong> (100×100)، أكبر من الحديث</td>
           </tr>
           <tr>
             <th scope="row">الشخصية</th>
             <td>ضيافة، أصالة، صنعة يد</td>
             <td>ثقة، انضباط، فخامة صامتة</td>
             <td>طاقة، إلحاح، جوع فوري</td>
+            <td>وضوح تجاري، أزرار كبيرة، سرعة تحويل</td>
           </tr>
           <tr>
             <th scope="row">يناسب</th>
             <td><strong>هوية مميّزة</strong> لا تشبه غيرها في اليمن</td>
             <td>عائلات ورجال أعمال يفضّلون الوقار</td>
             <td>شباب، طلبات ليلية، مشاوي وشاورما</td>
+            <td>جمهور متعوّد على <strong>طلبات/جاهز/هنقرستيشن</strong> — أعلى معدل تحويل</td>
           </tr>
           <tr>
             <th scope="row">مخاطر محتملة</th>
             <td>قد يبدو <strong>تراثياً</strong> أكثر من اللازم لبعض الشباب</td>
             <td>قد يبدو <strong>بارداً</strong> أو "أجنبياً" لبعض الجمهور</td>
             <td>قد <strong>يُتعب العين</strong> نهاراً وقد يبدو صاخباً للعائلات</td>
+            <td>قد يبدو <strong>"مثل أي تطبيق آخر"</strong> — الألفة تخنق التميّز</td>
           </tr>
           <tr>
             <th scope="row">قوة التمييز</th>
             <td><strong>عالية جداً</strong> — لا يشبه أي تطبيق سعودي/يمني</td>
             <td>متوسطة — قريب من The Chefz وأمثاله</td>
             <td>عالية — قوي بصرياً، مشابه لـ Uber Eats Dark</td>
+            <td>متوسطة — الهيكل مألوف لكن البنفسجي غير سائد في التوصيل السعودي</td>
           </tr>
           <tr>
             <th scope="row">توصيتي</th>
             <td>⭐ <strong>الخيار الأول</strong> — الاسم نفسه يقول ذلك</td>
             <td>الخيار الثاني — للجمهور الأوسع</td>
             <td>خيار جريء — إن كان الجمهور شبابياً</td>
+            <td>خيار صديقك — أعلى تحويل مقابل مخاطرة هوية</td>
           </tr>
         </tbody>
       </table>
